@@ -1,39 +1,711 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Jongbeom Yoon</title>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jongbeom Yoon | KAIST</title>
+    <meta name="description" content="Jongbeom Yoon, a KAIST undergraduate studying computer vision, multimodal reasoning and reinforcement learning.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
     <style>
-        body {
-            max-width: 800px;
-            margin: 80px auto;
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: #202633;
+        background: white;
+        font: 400 16px/1.52 "IBM Plex Sans", "IBM Plex Sans KR", "Segoe UI", sans-serif;
+      }
+
+      body::before {
+        content: "";
+        display: block;
+        height: 50px;
+        background: #3f3f3f;
+      }
+
+      main {
+        max-width: 860px;
+        margin: auto;
+        padding: 56px 32px 40px;
+      }
+
+      a {
+        color: #1268b2;
+        text-decoration: none;
+      }
+
+      a:hover, a:focus-visible {
+        color: #b35005;
+        text-decoration: underline;
+      }
+
+      header {
+        display: grid;
+        grid-template-columns: 1fr 190px;
+        align-items: center;
+        gap: 44px;
+      }
+
+      h1, h2 {
+        font-weight: 600;
+        letter-spacing: -.025em;
+        margin: 0;
+      }
+
+      h1 {
+        text-align: center;
+        font-size: 34px;
+      }
+
+      h2 {
+        font-size: 24px;
+        margin: 57px 0 15px;
+      }
+
+      p {
+        margin: 10px 0;
+      }
+
+      nav {
+        text-align: center;
+        margin-top: 18px;
+      }
+
+      nav span {
+        color: #99a4b0;
+        margin: 0 6px;
+      }
+
+      .portrait {
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 4px;
+        object-fit: cover;
+        object-position: center 15%;
+      }
+
+      .row small {
+        display: block;
+        margin-top: 3px;
+      }
+
+      section {
+        scroll-margin-top: 22px;
+      }
+
+      details {
+        border-bottom: 1px solid #dfe6ee;
+        padding: 10px 0;
+      }
+
+      summary {
+        color: #1268b2;
+        cursor: pointer;
+        font-weight: 500;
+      }
+
+      .course {
+        display: grid;
+        grid-template-columns: 6.2em 1fr 2em;
+        gap: 8px;
+        margin: 9px 0;
+        font-size: 14px;
+      }
+
+      .course b {
+        text-align: right;
+      }
+
+      .course span:first-child {
+        color: #586574;
+      }
+
+      @media print {
+        nav, footer {
+          display: none;
         }
-        h2 {
-            border-bottom: 1px solid #ddd;
+
+        .cv-entry, .row, details {
+          break-inside: avoid;
         }
+      }
+
+      .cv-entry {
+        display: grid;
+        grid-template-columns: 145px minmax(0, 1fr);
+        gap: 16px;
+        padding: 10px 0;
+        border-bottom: 1px solid #e5e9ed;
+      }
+
+      h3 {
+        font-size: 16px;
+        line-height: 1.4;
+        margin: 0;
+      }
+
+      #projects .cv-entry {
+        row-gap: 10px;
+      }
+
+      #projects .cv-entry + .cv-entry {
+        padding-top: 15px;
+      }
+
+      #projects .cv-entry:not(:last-child) {
+        padding-bottom: 15px;
+      }
+
+      @media (min-width: 681px) {
+        #projects .cv-entry {
+          grid-template-columns: 179px minmax(0, 1fr);
+        }
+      }
+
+      .project-heading {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 2px 12px;
+        overflow-wrap: anywhere;
+      }
+
+      .project-heading small:last-child {
+        grid-area: 1 / 2;
+        white-space: nowrap;
+      }
+
+      .project-authors {
+        grid-column: 1 / -1;
+        font-size: calc(14px - 1pt);
+        color: #697583;
+      }
+
+      .project-image {
+        display: block;
+        width: min(100%, 179px);
+        height: auto;
+      }
+
+      #projects .cv-entry p.project-stack::before {
+        content: "◆";
+        font-size: .8em;
+        line-height: 1.9;
+      }
+
+      #age-of-war {
+        padding: 0;
+        border: 0;
+        border-radius: 6px;
+      }
+
+      #age-of-war::backdrop {
+        background: rgb(0 0 0 / 70%);
+      }
+
+      #age-of-war img {
+        display: block;
+        max-width: 92vw;
+        max-height: 85vh;
+      }
+
+      #age-of-war button {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        border: 0;
+        border-radius: 50%;
+        background: #202633;
+        color: white;
+        font: 24px/36px sans-serif;
+        width: 36px;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      .project-stack {
+        color: #697583;
+      }
+
+      .project-highlight {
+        font-weight: 600;
+        color: #173e65;
+      }
+
+      .glass-collective-image {
+        max-width: 135px;
+        place-self: center;
+      }
+
+      #projects .cv-entry p {
+        position: relative;
+        padding-left: 1em;
+      }
+
+      #projects .cv-entry p::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+      }
+
+      #projects .cv-entry p:first-child {
+        margin-top: 0;
+      }
+
+      .project-details {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .project-details > a,
+      .project-links {
+        align-self: flex-end;
+        margin-top: auto;
+        padding-top: 4px;
+        font-size: 14px;
+      }
+
+      .project-links {
+        display: flex;
+        gap: 8px;
+      }
+
+      .presentation-link {
+        float: right;
+        margin-left: 8px;
+      }
+
+      .poster-link {
+        display: block;
+        width: fit-content;
+        margin: 4px 0 0 auto;
+        font-size: 14px;
+      }
+
+      #projects h3 {
+        font-size: calc(16px + 1pt);
+      }
+
+      .project-group-title small {
+        font-weight: 400;
+        line-height: 1.52;
+        white-space: nowrap;
+      }
+
+      #projects .project-group-title {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        margin: 22px 0 28px;
+        color: #173e65;
+        font-size: calc(20px + 1pt);
+        break-after: avoid;
+      }
+
+      .cv-entry.expected {
+        background-color: #f5ebeb;
+      }
+
+      .cv-entry p {
+        font-size: 15px;
+        margin: 5px 0 0;
+      }
+
+      .cv-entry > small {
+        padding-top: 2px;
+      }
+
+      #experience .cv-entry > small {
+        position: relative;
+        left: .5em;
+      }
+
+      .lab-entry {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 0 14px;
+      }
+
+      .lab-entry > img, .lab-entry > a {
+        grid-area: 1 / 2 / 3;
+      }
+
+      .lab-entry img {
+        display: block;
+        width: auto;
+        max-width: min(26vw, 150px);
+        max-height: 50px;
+      }
+
+      .conference-entry {
+        padding: 10px 0;
+        border-bottom: 1px solid #e5e9ed;
+      }
+
+      .conference-entry h3 {
+        font-size: 18px;
+      }
+
+      .conference-paper {
+        margin-top: 10px;
+        padding-left: 16px;
+      }
+
+      .conference-links {
+        display: flex;
+        gap: 8px;
+      }
+
+      .conference-authors {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 3px;
+      }
+
+      .conference-title {
+        font-style: italic;
+        margin: 0;
+        color: #173e65;
+        font-size: calc(clamp(15px, 2vw, 17px) - 1pt);
+        letter-spacing: -.015em;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+
+      small {
+        color: #586574;
+        font-size: 14px;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 12px 0;
+      }
+
+      .row > span {
+        white-space: nowrap;
+      }
+
+      .service-photo {
+        display: block;
+        width: min(100%, 407px);
+        height: auto;
+        margin: 18px 0 0;
+        border-radius: 2px;
+      }
+
+      .layout-credit {
+        font-size: 13px;
+        margin-left: auto;
+        text-align: right;
+      }
+
+      .layout-credit a {
+        color: inherit;
+        text-decoration: underline;
+      }
+
+      .site-footer {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        padding: 14px 16px;
+        background: #3f3f3f;
+        color: #fff;
+        font-size: 15px;
+        line-height: 22px;
+      }
+
+      @media (max-width:680px) {
+        main {
+          padding: 28px 21px;
+        }
+
+        header, .cv-entry {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .portrait {
+          grid-row: 1;
+          width: 148px;
+          justify-self: center;
+        }
+
+        .row {
+          flex-direction: column;
+          gap: 1px;
+        }
+      }
     </style>
-</head>
-<body>
-    <h1>Jongbeom Yoon</h1>
-    <p>Undergraduate Student at KAIST</p>
-    <p>School of Computing</p>
+  </head>
 
-    <h2>About Me</h2>
-    <p>
-        I am interested in Large Language Models
-        and Vision-Language Models.
-    </p>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Jongbeom Yoon</h1>
+          <p>
+            I'm an undergraduate at <a href="https://www.kaist.ac.kr/">KAIST</a> majoring
+            in Computer Science. I'm doing undergraduate research with Prof.
+            <a href="https://pure.kaist.ac.kr/en/persons/tae-hyun-oh/">Tae-Hyun Oh</a> at <a href="https://ami.kaist.ac.kr/">AMILAB</a>.
+          </p>
+          <p>
+            I'm interested in Computer vision and Multimodal large language models (MLLMs),
+            and machine learnings. My current research asks how
+            Vision-Language Models (VLMs) can explore different ways to solve the same problem.
+          </p>
 
-    <h2>Research Interests</h2>
-    <ul>
-        <li>Large Language Models</li>
-        <li>Multimodal Learning</li>
-        <li>Reinforcement Learning</li>
-    </ul>
+          <nav>
+            <a href="mailto:jong0705@kaist.ac.kr">Email</a>
+            <span>/</span><a href="https://github.com/jong0705">GitHub</a>
+            <span>/</span><a href="#projects">Projects</a>
+            <span>/</span><a href="#conferences">Conferences</a>
+            <span>/</span><a href="#experience">Experience</a>
+          </nav>
+        </div>
 
-    <h2>Projects</h2>
-    <p>SD-GRPO</p>
-</body>
+        <!-- The WebP portrait is embedded so this page works offline. -->
+        <img class="portrait" alt="Jongbeom Yoon"
+             src="data:image/webp;base64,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">
+      </header>
+
+      <section id="projects">
+        <h2>Research &amp; Projects</h2>
+
+        <div class="cv-entry">
+          <div class="project-heading">
+            <h3>Enhancing Exploration in GRPO via Activation Steering</h3>
+            <small class="project-authors">Lee Jung-mok, <strong>Jongbeom Yoon</strong>, Tae-Hyun Oh</small>
+            <small>2027. 01 – Present</small>
+          </div>
+          <img class="project-image" src="Steering%20vector%20architecture.png" alt="Steering vector architecture diagram">
+          <div>
+            <p><a href="https://ami.kaist.ac.kr/">AMILAB</a> Winter Individual Research Program</p>
+            <p>Targeting submission to ICCV 2027</p>
+            <p>Inspired by <cite>Look Twice Before You Answer: Memory-Space Visual Retracing for Hallucination Mitigation in Multimodal Large Language Models (ICML 2025)</cite>, a paper reviewed in CS.49900 <a class="presentation-link" href="CS49900_Paper_Presentation_20210424.pdf">[PPT]</a></p>
+          </div>
+        </div>
+
+        <div class="cv-entry">
+          <div class="project-heading">
+            <h3>Sample-Efficient GRPO for Latent Reasoning</h3>
+            <small class="project-authors"><strong>Jongbeom Yoon</strong>, Lee Jung-mok, Tae-Hyun Oh</small>
+            <small>2026. 07 – 2027. 01</small>
+          </div>
+          <img class="project-image" src="SD-GRPO%20architecture.png" alt="SD-GRPO architecture diagram">
+          <div>
+            <p><a href="https://ami.kaist.ac.kr/">AMILAB</a> Summer & Fall Individual Research Program</p>
+            <p>Accepted for IEIE Autumn 2026 and delivered oral presentation</p>
+            <p>Selected as a Top-4 presenter for the CS.49900 final term presentation [2026. 12. 10]</p>
+            <a class="poster-link" href="cs49900_poster.pdf">[Poster]</a>
+          </div>
+        </div>
+
+        <div class="cv-entry">
+          <div class="project-heading">
+            <h3>Implementing a Kernel Module for Monitoring Page Migration Costs</h3>
+            <small class="project-authors"><strong>Jongbeom Yoon</strong>, Myint Mo Zwe, Changjun Lee</small>
+            <small>2025. 12 – 2026. 02</small>
+          </div>
+          <img class="project-image" src="MEMTIS.png" alt="MEMTIS page migration diagram">
+          <div>
+            <p>Winter individual research with Ph.D. Chang-Jun Lee at <a href="https://casyslab.kaist.ac.kr/">CASys Lab</a></p>
+            <p>Analyzed MEMTIS page migration and memory-access tracking mechanisms in tiered-memory systems</p>
+          </div>
+        </div>
+
+        <h3 class="project-group-title">KAIST MADCAMP <small>2025. 07 – 2025. 08</small></h3>
+
+        <div class="cv-entry">
+          <div class="project-heading">
+            <h3>Glass Collective: A Blockchain-Based DAO Governance Platform</h3>
+            <small class="project-authors"><strong>Jongbeom Yoon</strong>, Solmin Lee</small>
+            <small>Project 4</small>
+          </div>
+          <img class="project-image glass-collective-image" src="glass%20collective.png" alt="Glass Collective screenshot">
+          <div>
+            <p>Developed a DAO web application on an Ethereum testnet using Solidity and MetaMask</p>
+            <p>Designed smart contracts system for fund management, voting, and proposals</p>
+            <p class="project-highlight">Selected as a outstanding project and presented at the final showcase<br>[Pick Of The Week]</p>
+          </div>
+        </div>
+
+        <div class="cv-entry">
+          <div class="project-heading">
+            <h3>FutureDefense: A Tower Defense Game Set in Space</h3>
+            <small class="project-authors"><strong>Jongbeom Yoon</strong>, Jaeyoung Han</small>
+            <small>Project 3</small>
+          </div>
+          <img class="project-image" src="futuredefense.png" alt="FutureDefense screenshot">
+          <div class="project-details">
+            <p>Developed a real-time strategy game inspired by <a href="age%20of%20war.png" aria-haspopup="dialog" aria-controls="age-of-war">Age of War</a></p>
+            <p class="project-stack">Frontend: HTML, JavaScript | Backend: Node.js, Express.js, Socket.IO</p>
+            <div class="project-links">
+              <a href="https://github.com/jong0705/FutureDenfense">[Github]</a>
+              <a href="https://app.notion.com/p/FutureDefense-4471f0f1f17b809398e2cb3f281993b1?source=copy_link">[Project Page]</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="cv-entry">
+          <div class="project-heading">
+            <h3>Blink: A Computer Vision-Based Eye Health Monitoring Web Service</h3>
+            <small class="project-authors"><strong>Jongbeom Yoon</strong>, Soyoung Baek</small>
+            <small>Project 2</small>
+          </div>
+          <img class="project-image" src="Blink.png" alt="Blink screenshot">
+          <div class="project-details">
+            <p>Developed real-time eye monitoring web service with MediaPipe API</p>
+            <p>Built a dashboard to track eye openness and blinks, and used an LLM with YouTube Music API to recommend music</p>
+            <p class="project-stack">Frontend: React, JavaScript | Backend: Node.js, MongoDB</p>
+            <div class="project-links">
+              <a href="https://github.com/Merrychristmasyo/Gaksital.git">[Github]</a>
+              <a href="https://app.notion.com/p/Blink-3281f0f1f17b802cbd51d1cb53818018?source=copy_link">[Project Page]</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="cv-entry">
+          <div class="project-heading">
+            <h3>Daejeon Pass: A Travel Companion Matching Application</h3>
+            <small class="project-authors"><strong>Jongbeom Yoon</strong>, JuHyung Ryu</small>
+            <small>Project 1</small>
+          </div>
+          <img class="project-image" src="Daejeonpass.png" alt="Daejeon Pass screenshot">
+          <div class="project-details">
+            <p>Developed an Android application in Kotlin to match travelers exploring Daejeon</p>
+            <p>Used Android Studio to deploy the application to a physical Android phone and test its functionality in real time</p>
+            <div class="project-links">
+              <a href="https://github.com/gistjackdaniel/DeajeonPass">[Github]</a>
+              <a href="https://app.notion.com/p/Daejeon-Pass-4471f0f1f17b80e680ece067078fb33b?source=copy_link">[Project Page]</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="conferences">
+        <h2>Conference</h2>
+
+        <div class="conference-entry">
+          <div>
+            <h3>🍁 IEIE 2026 Autumn Annual Conference</h3>
+            <small>2026. 11. 27–28 · Konjiam Resort, Gwangju, Gyeonggi-do, South Korea</small>
+          </div>
+          <div class="conference-paper">
+            <p class="conference-title">SD-GRPO: Adaptive Orthogonal Noise Injection in Logit Space for Sample-Diverse GRPO</p>
+            <small class="conference-authors">
+              <span>Jongbeom Yoon, Lee Jung-mok, Tae-Hyun Oh</span>
+              <span class="conference-links">
+                <a href="SD-GRPO_IEIE.pdf" download>[Paper]</a>
+                <a href="SD-GRPO_IEIE_PPT.pdf" download>[PPT]</a>
+              </span>
+            </small>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+
+        <div class="cv-entry expected">
+          <small>2027. 03 – <br>(Planned)</small>
+          <div>
+            <h3>Teaching Assistant, CS.10001</h3>
+            <p>Introduction to Programming, KAIST</p>
+          </div>
+        </div>
+
+        <div class="cv-entry">
+          <small>2026. 12 – Present</small>
+          <div class="lab-entry">
+            <h3><a href="https://ami.kaist.ac.kr/">AMILAB</a> Graduate Student Study Group</h3>
+            <p>Participating in Information Retrieval (IR) discussions</p>
+            <a href="https://ami.kaist.ac.kr/"><img src="AMILAB%20logo.webp" alt="AMILAB"></a>
+          </div>
+        </div>
+
+        <div class="cv-entry">
+          <small>2026. 07 – Present</small>
+          <div class="lab-entry">
+            <h3>Undergraduate Individual Research, <a href="https://ami.kaist.ac.kr/">AMILAB</a></h3>
+            <p>School of Computing, KAIST | Advisor: Prof. Tae-Hyun Oh</p>
+            <a href="https://ami.kaist.ac.kr/"><img src="AMILAB%20logo.webp" alt="AMILAB"></a>
+          </div>
+        </div>
+
+        <div class="cv-entry">
+          <small>2026. 03 – 2026. 06</small>
+          <div>
+            <h3>Teaching Assistant, CS.10001</h3>
+            <p>Introduction to Programming, KAIST</p>
+          </div>
+        </div>
+
+        <div class="cv-entry">
+          <small>2025. 12 – 2026. 02</small>
+          <div class="lab-entry">
+            <h3>Undergraduate Individual Research, <a href="https://casyslab.kaist.ac.kr/">CASys Lab</a></h3>
+            <p>School of Computing, KAIST | Advisor: Prof. Youngjin Kwon</p>
+            <a href="https://casyslab.kaist.ac.kr/"><img src="casys%20logo.png" alt="CASys Lab"></a>
+          </div>
+        </div>
+
+        <div class="cv-entry">
+          <small>2025. 07 – 2025. 08</small>
+          <div class="lab-entry">
+            <h3>KAIST MADCAMP</h3>
+            <p>Immersion Camp: Intensive Programming and Startup</p>
+            <img src="madcamp%20logo.svg" width="50" height="50" alt="">
+          </div>
+        </div>
+      </section>
+
+      <section id="service">
+        <h2>Military</h2>
+
+        <div class="row">
+          <div>
+            <b>Republic of Korea Air Force (ROKAF)</b>
+            <small>Sergeant | Honorably discharged</small>
+            <small>Served at Republic of Korea Air Force Headquarters</small>
+          </div>
+          <span><small>2023. 08 – 2025. 05</small></span>
+        </div>
+        <img class="service-photo" src="ROKAF.jpg" alt="Republic of Korea Air Force service photo">
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <span>20210424 Jongbeom Yoon | Github.io</span>
+      <span class="layout-credit">Layout inspired by <a href="https://jonbarron.info/">Jon Barron</a></span>
+    </footer>
+    <dialog id="age-of-war" aria-label="Age of War">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <img src="age%20of%20war.png" alt="Age of War screenshot">
+    </dialog>
+    <script>
+      const preview = document.getElementById('age-of-war');
+      document.querySelector('[aria-controls="age-of-war"]').addEventListener('click', event => {
+        preview.showModal();
+        event.preventDefault();
+      });
+      preview.addEventListener('click', event => {
+        if (event.target === preview) preview.close();
+      });
+    </script>
+  </body>
 </html>
